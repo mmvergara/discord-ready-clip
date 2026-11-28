@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Discord Ready Clip</title>
   <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <meta name="theme-color" content="#1e1f22">
+  <link rel="preload" href="fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
-    <div class="logo"><span class="logo-mark"></span>Discord Ready Clip</div>
+    <div class="logo"><img class="logo-mark" src="logo.svg" alt="">Discord Ready Clip</div>
     <div class="top-right">
       <div id="enc" class="tag">Checking encoder…</div>
       <button id="another" class="btn danger" hidden>Choose a different video</button>
@@ -18,7 +21,7 @@
 
   <main>
     <section id="drop" class="drop">
-      <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>
+      <img class="drop-icon" src="logo.svg" alt="">
       <h1>Drop your video here</h1>
       <p class="or">or</p>
       <button id="choose" class="btn primary">Choose Video</button>

@@ -3,29 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Discord Ready Clip</title>
-  <meta name="description" content="Trim, crop and compress gameplay clips under 20 MB for Discord, right in your browser.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235865F2'/><path d='M12 9v14l11-7z' fill='white'/></svg>">
+  <title>Discord Video Compressor: Clips Under 20 MB, No Upload</title>
+  <meta name="description" content="Compress, trim and crop any video to fit Discord's 20 MB free limit (or 10 or 50 MB) right in your browser. Free, no watermark, no sign-up, nothing uploaded.">
+  <link rel="canonical" href="https://discord-ready-clip.vercel.app/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#1e1f22">
+  <meta name="author" content="mmvergara">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Discord Ready Clip">
+  <meta property="og:url" content="https://discord-ready-clip.vercel.app/">
+  <meta property="og:title" content="Discord Video Compressor: Clips Under 20 MB, No Upload">
+  <meta property="og:description" content="Compress, trim and crop any video to fit Discord's upload limit, right in your browser. Free, no watermark, nothing uploaded.">
+  <meta property="og:image" content="https://discord-ready-clip.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Discord Ready Clip: fit any clip under Discord's 20 MB limit, free and in your browser">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Discord Video Compressor: Clips Under 20 MB, No Upload">
+  <meta name="twitter:description" content="Compress, trim and crop any video to fit Discord's upload limit, right in your browser. Free, no watermark, nothing uploaded.">
+  <meta name="twitter:image" content="https://discord-ready-clip.vercel.app/og.png">
+
+  <link rel="preload" href="fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://discord-ready-clip.vercel.app/#website",
+        "url": "https://discord-ready-clip.vercel.app/",
+        "name": "Discord Ready Clip",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://discord-ready-clip.vercel.app/#author" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://discord-ready-clip.vercel.app/#webpage",
+        "url": "https://discord-ready-clip.vercel.app/",
+        "name": "Discord Video Compressor: Clips Under 20 MB, No Upload",
+        "isPartOf": { "@id": "https://discord-ready-clip.vercel.app/#website" },
+        "about": { "@id": "https://discord-ready-clip.vercel.app/#webapp" },
+        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://discord-ready-clip.vercel.app/og.png", "width": 1200, "height": 630 },
+        "dateModified": "2026-11-29",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://discord-ready-clip.vercel.app/#webapp",
+        "name": "Discord Ready Clip",
+        "url": "https://discord-ready-clip.vercel.app/",
+        "description": "Free browser tool that trims, crops and compresses a video to fit Discord's upload limit (10, 20 or 50 MB). Encoding runs on your device, so the video is never uploaded.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (runs in a web browser)",
+        "browserRequirements": "Requires JavaScript. Uses WebCodecs when available, with an ffmpeg.wasm fallback.",
+        "image": "https://discord-ready-clip.vercel.app/screenshot-editor.webp",
+        "screenshot": "https://discord-ready-clip.vercel.app/screenshot-editor.webp",
+        "featureList": [
+          "Compresses video to a 10, 20 or 50 MB target",
+          "Trim on a timeline",
+          "Crop a region of the frame",
+          "Export with or without audio",
+          "Hardware encoding through WebCodecs",
+          "No upload, no watermark, no sign-up"
+        ],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@id": "https://discord-ready-clip.vercel.app/#author" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://discord-ready-clip.vercel.app/#desktop",
+        "name": "Discord Ready Clip for Windows and Linux",
+        "description": "Desktop version with native GPU encoding (NVIDIA NVENC, Intel Quick Sync, AMD AMF) and a CPU x264 fallback.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows, Linux",
+        "downloadUrl": "https://github.com/mmvergara/discord-ready-clip/releases/latest",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@id": "https://discord-ready-clip.vercel.app/#author" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://discord-ready-clip.vercel.app/#author",
+        "name": "mmvergara",
+        "url": "https://github.com/mmvergara",
+        "sameAs": ["https://github.com/mmvergara"]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="top">
-    <div class="logo"><span class="logo-mark"></span>Discord Ready Clip</div>
+    <a class="logo" href="./"><img class="logo-mark" src="logo.svg" alt="" width="28" height="28">Discord Ready Clip</a>
+    <nav class="top-nav" aria-label="Page sections">
+      <a href="#how-to">How to</a>
+      <a href="#size-limits">Size limits</a>
+      <a href="#faq">FAQ</a>
+      <a href="#desktop">Desktop app</a>
+    </nav>
     <div class="top-right">
-      <div class="tag">Runs in your browser · Nothing gets uploaded</div>
       <button id="another" class="btn danger" hidden>Choose a different video</button>
     </div>
   </header>
 
   <main>
-    <section id="drop" class="drop">
+    <div class="hero">
+      <h1>Discord Video Compressor</h1>
+      <p class="hero-lead">Compress, trim and crop any video so it fits Discord's upload limit: <strong>20 MB on a free account</strong>, 50 MB with Nitro Basic. It runs in your browser, so your video is never uploaded. Free, no watermark, no sign-up.</p>
+    </div>
+
+    <section id="drop" class="drop" aria-label="Choose a video to compress">
       <input type="file" id="file" accept="video/*,.mkv" hidden>
-      <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>
-      <h1>Drop your video here</h1>
+      <img class="drop-icon" src="logo.svg" alt="" width="88" height="88">
+      <p class="drop-title">Drop your video here</p>
       <p class="or">or</p>
       <button id="choose" class="btn primary">Choose Video</button>
       <p id="dropError" class="error" hidden></p>
-      <p class="desktop-cta">Want native GPU encoding and 50 MB Nitro targets? <a href="https://github.com/mmvergara/discord-ready-clip/releases/latest">Get the desktop app for Windows / Linux</a></p>
+      <p class="drop-note">MP4, MKV, MOV, WebM and more · Processed on your device</p>
     </section>
 
     <section id="editor" class="editor" hidden>
@@ -70,6 +171,13 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></svg>
           <span>Crop</span>
         </button>
+        <label class="field"><span>Max</span>
+          <select id="limit">
+            <option value="10">10 MB</option>
+            <option value="20">20 MB</option>
+            <option value="50">50 MB</option>
+          </select>
+        </label>
         <button id="exportMute" class="btn">Export Without Audio</button>
         <button id="export" class="btn primary">Export Clip</button>
       </div>
@@ -80,7 +188,173 @@
     </section>
 
     <div id="queue" class="queue"></div>
+
+    <div class="info">
+      <section id="how-to" class="info-section">
+        <div class="section-head">
+          <h2>How to compress a video for Discord</h2>
+          <p class="lead">Three steps, usually under a minute for a 30-second clip.</p>
+        </div>
+        <div class="section-body">
+          <ol class="steps">
+            <li>
+              <h3>Open your video</h3>
+              <p>Drop a recording onto the box above or click <strong>Choose Video</strong>. Clips from NVIDIA ShadowPlay, the OBS replay buffer, AMD ReLive, Xbox Game Bar and phone cameras all work. The file stays on your computer.</p>
+            </li>
+            <li>
+              <h3>Trim and crop</h3>
+              <p>Drag the timeline handles to the part you want to share, or type exact start and end times. Click <strong>Crop</strong> to cut out the HUD, black bars or a second monitor. A shorter selection leaves more bitrate per second, so it looks sharper.</p>
+            </li>
+            <li>
+              <h3>Pick the size and export</h3>
+              <p>Choose <strong>Max: 20 MB</strong> for a free account, 50 MB for Nitro Basic or a Level 2 boosted server, or 10 MB for anywhere that still enforces the old limit. Click <strong>Export Clip</strong>, then download the MP4 and drag it into Discord.</p>
+            </li>
+          </ol>
+          <figure class="shot">
+            <img src="screenshot-editor.webp" srcset="screenshot-editor-760.webp 760w, screenshot-editor.webp 1280w" sizes="(max-width: 900px) calc(100vw - 32px), 704px" alt="The Discord Ready Clip editor with a clip loaded, the crop box drawn over the video, the trim timeline and the 20 MB size picker" width="1280" height="800" loading="lazy" decoding="async">
+            <figcaption>The editor: trim on the timeline, crop the frame, pick a size, export.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="size-limits" class="info-section">
+        <div class="section-head">
+          <h2>Discord file size limits in 2026</h2>
+          <p class="lead">Updated November 2026.</p>
+        </div>
+        <div class="section-body">
+          <p>Discord's upload limit for free accounts is <strong>20 MB per file</strong>. Discord raised it from 10 MB on August 13, 2026. Nitro Basic allows 50 MB and full Nitro allows 500 MB. Servers boosted to Level 2 or Level 3 raise the limit for everyone posting in that server. Discord does not shrink videos for you, so a file over your limit is simply rejected.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Discord upload limit per file</caption>
+              <thead><tr><th scope="col">Account or server</th><th scope="col">Max file size</th><th scope="col">Size to pick here</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Free account</th><td>20 MB</td><td>20 MB</td></tr>
+                <tr><th scope="row">Nitro Basic</th><td>50 MB</td><td>50 MB</td></tr>
+                <tr><th scope="row">Server boosted to Level 2</th><td>50 MB</td><td>50 MB</td></tr>
+                <tr><th scope="row">Server boosted to Level 3</th><td>100 MB</td><td>50 MB</td></tr>
+                <tr><th scope="row">Nitro</th><td>500 MB</td><td>50 MB</td></tr>
+                <tr><th scope="row">Before August 13, 2026 (free)</th><td>10 MB</td><td>10 MB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source">Sources: <a href="https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ" rel="noopener">Discord File Attachments FAQ</a>, <a href="https://support.discord.com/hc/en-us/articles/360028038352-Server-Boosting" rel="noopener">Discord Server Boosting</a>, <a href="https://www.dexerto.com/entertainment/discord-raises-free-upload-limit-to-20mb-after-lowering-it-two-years-ago-3398251/" rel="noopener">Dexerto on the 20 MB change</a>. Many older guides still say 8 MB or 10 MB for free accounts; those numbers are out of date.</p>
+        </div>
+      </section>
+
+      <section id="clip-length" class="info-section">
+        <div class="section-head">
+          <h2>How long a clip fits in 20 MB</h2>
+          <p class="lead">What the encoder does with a 1080p, 60 fps recording with audio.</p>
+        </div>
+        <div class="section-body">
+          <p>The file size limit is really a bitrate budget: the longer the clip, the fewer bits each second gets. A 30-second clip fits in 20 MB at full 1080p with about 5 Mbps of video, which looks clean for most games. Past about 45 seconds the tool lowers the resolution so the picture stays sharp instead of turning blocky.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Video bitrate and output resolution by clip length and size target</caption>
+              <thead><tr><th scope="col">Clip length</th><th scope="col">10 MB</th><th scope="col">20 MB</th><th scope="col">50 MB</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">15 seconds</th><td>5.0 Mbps · 1080p</td><td>10.1 Mbps · 1080p</td><td>25.4 Mbps · 1080p</td></tr>
+                <tr><th scope="row">30 seconds</th><td>2.4 Mbps · 804p</td><td>5.0 Mbps · 1080p</td><td>12.6 Mbps · 1080p</td></tr>
+                <tr><th scope="row">1 minute</th><td>1.2 Mbps · 554p</td><td>2.4 Mbps · 804p</td><td>6.2 Mbps · 1080p</td></tr>
+                <tr><th scope="row">2 minutes</th><td>0.5 Mbps · 368p</td><td>1.2 Mbps · 554p</td><td>3.1 Mbps · 904p</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source">Calculated with the same formula the app uses: 97% of the limit, minus 128 kbps for audio and about 1.5% for the MP4 container, spread over the clip length.</p>
+        </div>
+      </section>
+
+      <section id="features" class="info-section">
+        <div class="section-head">
+          <h2>Why use Discord Ready Clip</h2>
+          <p class="lead">Built for one job: getting a clip into a Discord chat.</p>
+        </div>
+        <ul class="feature-grid section-body">
+          <li>
+            <h3>Your video is never uploaded</h3>
+            <p>Encoding happens on your device with your browser's video encoder. There is no server that receives the file, so nothing waits in a queue and nothing is stored.</p>
+          </li>
+          <li>
+            <h3>Lands just under the limit</h3>
+            <p>It calculates the bitrate for the exact size you pick. If the first pass misses, it re-encodes once, so you get the best quality that will still upload.</p>
+          </li>
+          <li>
+            <h3>Trim and crop in one place</h3>
+            <p>Cut to the moment and crop out the HUD or a second monitor, then export. No separate editor needed.</p>
+          </li>
+          <li>
+            <h3>Hardware encoding when available</h3>
+            <p>It encodes with WebCodecs, which can use your graphics card's video encoder, and falls back to ffmpeg.wasm in browsers that don't support it.</p>
+          </li>
+          <li>
+            <h3>Free, with no watermark</h3>
+            <p>No account, no trial, no logo stamped on your clip, and no file count limit.</p>
+          </li>
+          <li>
+            <h3>Open source</h3>
+            <p>The full code is on <a href="https://github.com/mmvergara/discord-ready-clip" rel="noopener">GitHub</a>, so you can check exactly what it does with your video.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="desktop" class="info-section">
+        <div class="section-head">
+          <h2>Desktop app for Windows and Linux</h2>
+          <p class="lead">Same editor, native speed.</p>
+        </div>
+        <div class="section-body">
+          <p>If you clip often, the desktop version encodes with native ffmpeg on NVIDIA NVENC, Intel Quick Sync or AMD AMF, with CPU x264 as a fallback. A 30-second 1080p60 clip takes a few seconds, and it saves next to the original file. It is free and has the same 10, 20 and 50 MB targets.</p>
+          <p><a class="btn primary" href="https://github.com/mmvergara/discord-ready-clip/releases/latest" rel="noopener">Download for Windows / Linux</a></p>
+        </div>
+      </section>
+
+      <section id="faq" class="info-section">
+        <div class="section-head">
+          <h2>Frequently asked questions</h2>
+        </div>
+        <dl class="questions section-body">
+          <div>
+            <dt>Why won't Discord let me upload my video?</dt>
+            <dd>The file is bigger than your upload limit: 20 MB on a free account, 50 MB with Nitro Basic. Discord checks the size before it uploads and does not compress video for you, so the file has to be made smaller first.</dd>
+          </div>
+          <div>
+            <dt>Does Discord compress videos?</dt>
+            <dd>No. Discord uploads a video exactly as it is and rejects any file over the limit. Compressing the video yourself is the only way to send it as a playable attachment.</dd>
+          </div>
+          <div>
+            <dt>How do I compress a video for Discord without losing quality?</dt>
+            <dd>Some quality is always lost when a file gets smaller, but you can keep most of it. Trim to the moment that matters, crop away parts of the frame nobody needs, and let the tool use the whole size budget. Shorter clips get more bitrate per second and stay at full resolution.</dd>
+          </div>
+          <div>
+            <dt>Is my video uploaded anywhere?</dt>
+            <dd>No. All encoding happens inside your browser tab. The page downloads its video encoder the first time you export, but your video itself never leaves your device.</dd>
+          </div>
+          <div>
+            <dt>How do I send a video longer than 20 MB on Discord without Nitro?</dt>
+            <dd>Compress it to 20 MB here. If the clip is several minutes long, the resolution will drop a lot, so either trim it to the important part, split it into several clips, or upload it to YouTube or Google Drive and paste the link.</dd>
+          </div>
+          <div>
+            <dt>Which video formats can I open?</dt>
+            <dd>Anything your browser can decode, which covers MP4, MOV, WebM and MKV from most recorders. The output is always an MP4 with H.264 video and AAC audio, which plays inline in Discord on desktop, web and mobile.</dd>
+          </div>
+          <div>
+            <dt>Does it work on a phone?</dt>
+            <dd>It can run in a mobile browser, but phones encode more slowly and large files can run out of memory. For long recordings, use a computer or the desktop app.</dd>
+          </div>
+          <div>
+            <dt>Can I remove the audio?</dt>
+            <dd>Yes. Click <strong>Export Without Audio</strong>. The 128 kbps that audio normally uses goes to the video instead.</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
   </main>
+
+  <footer class="site-foot">
+    <p>Made by <a href="https://github.com/mmvergara" rel="author noopener">mmvergara</a> · <a href="https://github.com/mmvergara/discord-ready-clip" rel="noopener">Source on GitHub</a> · Updated <time datetime="2026-11-29">November 29, 2026</time></p>
+    <p class="muted">Discord Ready Clip is an independent project and is not affiliated with or endorsed by Discord Inc.</p>
+  </footer>
 
   <script type="module" src="app.js"></script>
 </body>

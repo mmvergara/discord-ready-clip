@@ -1,0 +1,19 @@
+# Discord Ready Clip
+
+> Free browser tool that compresses, trims and crops a video so it fits Discord's upload limit (20 MB for free accounts since August 13, 2026; 50 MB with Nitro Basic). Encoding runs on the user's device with WebCodecs or ffmpeg.wasm, so the video is never uploaded. No watermark, no sign-up. A desktop version for Windows and Linux adds native GPU encoding (NVENC, Quick Sync, AMF).
+
+Discord file size limits per file: free account 20 MB (10 MB before August 13, 2026), Nitro Basic 50 MB, server boosted to Level 2 50 MB, Level 3 100 MB, Nitro 500 MB. Discord does not compress video on upload; files over the limit are rejected.
+
+The tool targets 97% of the chosen limit (10, 20 or 50 MB), reserves 128 kbps for AAC audio, encodes H.264 MP4, and lowers the resolution only when the bitrate per pixel would be too low (never below 360p). A 30-second 1080p60 clip fits in 20 MB at full 1080p with about 5 Mbps of video.
+
+## Tool
+
+- [Discord Video Compressor](https://discord-ready-clip.vercel.app/): the web app, plus how-to steps, the 2026 size-limit table, a clip-length table and FAQ
+
+## Desktop app
+
+- [Download for Windows and Linux](https://github.com/mmvergara/discord-ready-clip/releases/latest): free installers with GPU encoding
+
+## Source
+
+- [GitHub repository](https://github.com/mmvergara/discord-ready-clip): open-source code and README

@@ -24,8 +24,8 @@ const MEDIABUNNY_URL = 'https://cdn.jsdelivr.net/npm/mediabunny@1.61.0/dist/bund
 let mediabunny = null;
 let webCodecsOK = typeof VideoEncoder === 'function';
 
-const TARGET_BYTES = 19.4e6; // aim just under the limit
-const MAX_BYTES = 20e6;      // never exceed 20 MB
+const TARGET_RATIO = 0.97;   // aim just under the chosen limit, never over it
+const LIMIT_KEY = 'limitMB';
 const AUDIO_BPS = 128e3;
 const MIN_BPP = 0.035;       // below this many bits/pixel/frame, downscale instead of starving quality (keeps 1080p60 at ~5 Mbps)
 const MIN_HEIGHT = 360;
@@ -39,6 +39,10 @@ const playBtn = $('play'), track = $('track'), range = $('range');
 const hStart = $('hStart'), hEnd = $('hEnd'), playhead = $('playhead'), clock = $('clock');
 const startIn = $('start'), endIn = $('end'), len = $('len');
 const exportBtn = $('export'), exportMuteBtn = $('exportMute'), queueEl = $('queue'), another = $('another');
+const limitSel = $('limit');
+try { limitSel.value = localStorage.getItem(LIMIT_KEY) || '20'; } catch {}
+if (!limitSel.value) limitSel.value = '20';
+limitSel.onchange = () => { try { localStorage.setItem(LIMIT_KEY, limitSel.value); } catch {} };
 
 let file = null;
 let duration = 0, selStart = 0, selEnd = 0;
@@ -415,7 +419,7 @@ function queueClip(mute) {
   video.pause();
   const item = {
     id: nextId++, file, W: video.videoWidth, H: video.videoHeight,
-    start: selStart, dur: round1(selEnd - selStart), src: cropPixels(), srcDur: duration, mute,
+    start: selStart, dur: round1(selEnd - selStart), src: cropPixels(), srcDur: duration, mute, limitBytes: Number(limitSel.value) * 1e6,
     state: 'waiting', text: 'Waiting…', frac: null, url: null, info: '',
   };
   queue.push(item);
@@ -524,7 +528,7 @@ async function runItem(item) {
   const untouched = !item.mute && !cropOnFor(item) && start <= 0.05 && dur >= item.srcDur - 0.15;
 
   // Already small enough and nothing to trim or crop: hand the original file back untouched.
-  if (untouched && item.file.size <= TARGET_BYTES) {
+  if (untouched && item.file.size <= item.limitBytes * TARGET_RATIO) {
     item.state = 'done';
     item.url = URL.createObjectURL(item.file);
     item.passthrough = true;
@@ -533,7 +537,7 @@ async function runItem(item) {
   }
 
   // Always spend the whole budget, however many bytes that part of the original used.
-  const target = TARGET_BYTES;
+  const target = item.limitBytes * TARGET_RATIO;
   const alive = () => { if (item.state === 'cancelled') throw new Error('cancelled'); };
 
   let best = null;
@@ -558,23 +562,23 @@ async function runItem(item) {
 class SizeError extends Error {}
 
 // Encodes at the bitrate that should land near `target`, then corrects once by how far off it landed:
-// down if it went over MAX_BYTES, up if it wasted a lot of the space (hardware encoders often undershoot).
+// down if it went over the clip's size limit, up if it wasted a lot of the space (hardware encoders often undershoot).
 // `encodeAt` returns the file bytes.
 const UNDERSHOOT = 0.85;
 async function encodeToSize(item, target, fps, hasAudio, encodeAt) {
   let vbps = videoBitrateFor(item.dur, hasAudio, target);
   let out = outputSize(item.src, vbps, fps);
   const first = { data: await encodeAt(out, vbps, 'Encoding'), out };
-  const over = first.data.length > MAX_BYTES;
+  const over = first.data.length > item.limitBytes;
   if (!over && first.data.length >= target * UNDERSHOOT) return first;
 
   vbps *= (target / first.data.length) * (over ? 0.92 : 0.97);
   out = outputSize(item.src, vbps, fps);
   const label = over ? 'Too big, re-encoding at a lower bitrate' : 'Using the leftover space for better quality, re-encoding';
   const second = { data: await encodeAt(out, vbps, label), out };
-  if (second.data.length <= MAX_BYTES) return second;
+  if (second.data.length <= item.limitBytes) return second;
   if (!over) return first;
-  throw new SizeError("Couldn't get the clip under 20 MB. Try a shorter selection.");
+  throw new SizeError(`Couldn't get the clip under ${item.limitBytes / 1e6} MB. Try a shorter selection.`);
 }
 
 // Returns null when this browser can't encode the clip with WebCodecs.

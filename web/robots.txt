@@ -1,0 +1,5 @@
+# Everything on this site is public. Search engines and AI search/answer crawlers are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://discord-ready-clip.vercel.app/sitemap.xml
