@@ -5,7 +5,7 @@
 <h1 align="center">Discord Ready Clip</h1>
 
 <p align="center">
-  <strong>Compress, trim and crop a video clip to fit Discord's upload limit (10 MB, 20 MB or 50 MB) in a couple of clicks.</strong><br>
+  <strong>Compress, trim and crop a video clip to fit Discord's upload limit (20 MB free, 50 MB with Nitro Basic) in a couple of clicks.</strong><br>
   A free desktop app for Windows and Linux with GPU encoding and no watermark.
 </p>
 
@@ -21,7 +21,7 @@ Discord rejects files over its size limit, so a gameplay clip usually needs to b
 
 ## Features
 
-- **Fits Discord's file size limit.** Pick 10 MB (free), 20 MB or 50 MB (Nitro tiers). The app calculates the bitrate for that size and re-encodes once if the first pass misses.
+- **Fits Discord's file size limit.** Pick 20 MB (free accounts), 50 MB (Nitro Basic or a Level 2 boosted server) or 10 MB (the old free limit, for anywhere that still enforces it). The app calculates the bitrate for that size and re-encodes once if the first pass misses.
 - **Fast GPU encoding.** It uses NVIDIA NVENC, Intel Quick Sync or AMD AMF through native ffmpeg, with CPU x264 as a fallback. A 30-second 1080p60 clip takes a few seconds.
 - **Trim on a timeline.** The selection starts on the last 30 seconds, which is where instant replay puts the moment. Drag the handles or type exact times.
 - **Crop** to a region of the frame, for example to cut out the HUD or focus on one monitor.
@@ -52,7 +52,7 @@ Clips are saved next to the original as `<name>-clip-<mmss>.mp4`. **Show in Fold
 
 ### What is Discord's file size limit?
 
-Free accounts can upload files up to 10 MB. Nitro Basic and server boosts raise that, and Nitro raises it further. Discord Ready Clip offers 10, 20 and 50 MB targets; pick the one that matches what you can upload.
+Free accounts can upload files up to 20 MB (raised from 10 MB in August 2026). Nitro Basic raises that to 50 MB, as does a server at boost Level 2, and full Nitro raises it further. Discord Ready Clip offers 20 and 50 MB targets, plus 10 MB for the old limit; pick the one that matches what you can upload.
 
 ### How do I compress a video for Discord without losing quality?
 
