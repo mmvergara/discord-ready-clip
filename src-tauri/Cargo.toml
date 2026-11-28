@@ -1,6 +1,6 @@
 [package]
 name = "discord-ready-clip"
-version = "0.1.0"
+version = "0.2.0"
 description = "Trim, crop and compress gameplay clips to fit Discord's upload limit"
 edition = "2021"
 
