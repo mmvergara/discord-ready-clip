@@ -6,3 +6,5 @@ src-tauri/binaries/*
 brag-output
 demo.mp4
 demo.jpg
+.vercel
+.env*

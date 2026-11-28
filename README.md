@@ -11,6 +11,8 @@
 
 <p align="center">
   <a href="../../releases/latest"><strong>⬇ Download for Windows / Linux</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://discord-ready-clip.vercel.app/">Try it in your browser</a>
 </p>
 
 https://github.com/user-attachments/assets/74da189e-8a07-45e9-a0c3-fddb51c1bf24
@@ -93,6 +95,7 @@ cd src-tauri && cargo test -- --include-ignored   # tests (the ignored one runs 
 - `src-tauri/src/ffmpeg.rs`: probing, encoder detection, size-targeted encoding
 - `src-tauri/src/server.rs`: loopback HTTP server that streams the opened video to the preview player
 - `src-tauri/src/lib.rs`: commands the UI calls
+- `web/`: the browser version at [discord-ready-clip.vercel.app](https://discord-ready-clip.vercel.app/), which encodes with WebCodecs and falls back to ffmpeg.wasm. It is static files with no build step; Vercel deploys it from `main` with `web/` as the root directory.
 
 ### Releases
 
