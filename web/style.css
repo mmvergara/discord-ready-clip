@@ -232,8 +232,9 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
 /* ---------- Header nav (web) ---------- */
 a.logo { text-decoration: none; }
 .top-nav { display: flex; gap: 22px; margin-left: auto; margin-right: 8px; }
-.top-nav a { color: var(--label); font-size: 14px; font-weight: 500; text-decoration: none; transition: color 170ms ease; }
+.top-nav a { white-space: nowrap; color: var(--label); font-size: 14px; font-weight: 500; text-decoration: none; transition: color 170ms ease; }
 .top-nav a:hover { color: var(--header); }
+.gh-link { display: inline-flex; align-items: center; gap: 8px; }
 .top:has(#another:not([hidden])) .top-nav { display: none; }
 
 /* ---------- Hero (web) ---------- */
@@ -310,7 +311,7 @@ main:has(#editor:not([hidden])) .hero { display: none; }
 @media (max-width: 900px) {
   .info { gap: 64px; margin-top: 72px; }
   .info-section { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 32px; }
-  .top-nav { display: none; }
+  .top-nav { gap: 16px; }
 }
 
 @media (max-width: 640px) {
@@ -318,6 +319,8 @@ main:has(#editor:not([hidden])) .hero { display: none; }
   .info h2 { font-size: 24px; line-height: 30px; }
   .hero-lead { font-size: 16px; line-height: 25px; }
   .info th, .info td { padding: 10px 12px; white-space: normal; }
+  .gh-link span { display: none; }
+  .top-nav { margin-right: 0; }
   .info caption { padding: 12px 12px 0; }
   .tag, .hint, .clock { display: none; }
   .top .btn.danger { padding: 2px 12px; font-size: 13px; }
